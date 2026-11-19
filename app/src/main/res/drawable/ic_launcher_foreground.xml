@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Owl Head / Body Contour -->
+    <path
+        android:fillColor="#78C800"
+        android:pathData="M34,30 C34,20 44,16 54,16 C64,16 74,20 74,30 C74,52 74,68 74,78 C74,86 64,88 54,88 C44,88 34,86 34,78 Z" />
+
+    <!-- Belly White Patch -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,52 C42,46 48,42 54,42 C60,42 66,46 66,52 C66,66 66,74 66,78 C66,82 60,84 54,84 C48,84 42,82 42,78 Z" />
+
+    <!-- Left Eye Outer White -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,36 A7,7 0 1,0 44,50 A7,7 0 1,0 44,36 Z" />
+
+    <!-- Right Eye Outer White -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,36 A7,7 0 1,0 64,50 A7,7 0 1,0 64,36 Z" />
+
+    <!-- Left Pupil Black -->
+    <path
+        android:fillColor="#3C3C3C"
+        android:pathData="M45,40 A3,3 0 1,0 45,46 A3,3 0 1,0 45,40 Z" />
+
+    <!-- Right Pupil Black -->
+    <path
+        android:fillColor="#3C3C3C"
+        android:pathData="M63,40 A3,3 0 1,0 63,46 A3,3 0 1,0 63,40 Z" />
+
+    <!-- Pupil Shine White Dots -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,41 A1,1 0 1,0 46,43 A1,1 0 1,0 46,41 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,41 A1,1 0 1,0 64,43 A1,1 0 1,0 64,41 Z" />
+
+    <!-- Beak Orange Triangle -->
+    <path
+        android:fillColor="#FF9600"
+        android:pathData="M50,46 L58,46 L54,54 Z" />
+
+    <!-- Day Streak Flame Icon on Chest -->
+    <!-- Outer Flame Orange -->
+    <path
+        android:fillColor="#FF9600"
+        android:pathData="M54,58 C58,58 61,61 61,66 C61,72 55,77 54,78 C53,77 47,72 47,66 C47,61 50,58 54,58 Z" />
+
+    <!-- Inner Flame Yellow -->
+    <path
+        android:fillColor="#FFD900"
+        android:pathData="M54,64 C56,64 58,66 58,69 C58,73 55,76 54,77 C53,76 50,73 50,69 C50,66 52,64 54,64 Z" />
+
+</vector>
