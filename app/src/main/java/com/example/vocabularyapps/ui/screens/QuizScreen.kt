@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,8 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
@@ -69,6 +72,7 @@ fun QuizScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -77,7 +81,7 @@ fun QuizScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(16.dp))
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
@@ -114,7 +118,7 @@ fun QuizScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
@@ -183,13 +187,16 @@ fun QuizScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(24.dp))
+
             Button(
                 onClick = { viewModel.startNewQuizSession(uiState.quizTargetCount) },
                 colors = ButtonDefaults.buttonColors(containerColor = DuoGreen),
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp)
+                    .height(56.dp),
+                contentPadding = PaddingValues(vertical = 14.dp)
             ) {
                 Icon(imageVector = Icons.Default.Refresh, contentDescription = "Restart")
                 Spacer(modifier = Modifier.size(8.dp))
@@ -208,12 +215,13 @@ fun QuizScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.SpaceBetween,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Quiz Length Customization Bar & Score Bar
             Column(modifier = Modifier.fillMaxWidth()) {
+                // Header Bar (Title & Score)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -300,45 +308,58 @@ fun QuizScreen(
                 )
             }
 
+            Spacer(modifier = Modifier.height(12.dp))
+
             if (question != null) {
-                // Target Word Prompt Card
+                // Target Word Prompt Card (Clean, rounded outer card without any inner square/rectangle container)
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    shape = RoundedCornerShape(20.dp),
+                        .padding(vertical = 4.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 5.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(18.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                            .padding(vertical = 20.dp, horizontal = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text(
                             text = "What is the Spanish for:",
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                            textAlign = TextAlign.Center
                         )
-                        Spacer(modifier = Modifier.height(6.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = "“${question.item.english}”",
-                            fontSize = 28.sp,
+                            fontSize = 32.sp,
                             fontWeight = FontWeight.Black,
                             color = MaterialTheme.colorScheme.onSurface,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "(${question.item.category})",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = DuoBlue
-                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(DuoBlue.copy(alpha = 0.12f))
+                                .padding(horizontal = 12.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = question.item.category.uppercase(),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = DuoBlue
+                            )
+                        }
                     }
                 }
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Options List - Clean Borderless Rounded Cards
                 Column(
@@ -376,7 +397,7 @@ fun QuizScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(16.dp),
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -407,23 +428,28 @@ fun QuizScreen(
                     }
                 }
 
-                // Action Button (Check Answer / Next Question)
-                Spacer(modifier = Modifier.height(8.dp))
+                // Action Button (Check Answer / Next Question) - Generous height 56.dp, padding, fully visible, centered text
+                Spacer(modifier = Modifier.height(16.dp))
                 if (!uiState.isAnswerSubmitted) {
                     Button(
                         onClick = { viewModel.submitQuizAnswer() },
                         enabled = uiState.selectedQuizAnswerIndex != null,
-                        colors = ButtonDefaults.buttonColors(containerColor = DuoGreen),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = DuoGreen,
+                            disabledContainerColor = DuoGreen.copy(alpha = 0.4f)
+                        ),
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp)
+                            .height(56.dp),
+                        contentPadding = PaddingValues(vertical = 14.dp)
                     ) {
                         Text(
                             text = "CHECK ANSWER",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Black,
-                            color = Color.White
+                            color = Color.White,
+                            textAlign = TextAlign.Center
                         )
                     }
                 } else {
@@ -433,13 +459,15 @@ fun QuizScreen(
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp)
+                            .height(56.dp),
+                        contentPadding = PaddingValues(vertical = 14.dp)
                     ) {
                         Text(
                             text = if (uiState.quizCurrentQuestionNumber >= uiState.quizTargetCount) "FINISH QUIZ 🏆" else "NEXT QUESTION ➔",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Black,
-                            color = Color.White
+                            color = Color.White,
+                            textAlign = TextAlign.Center
                         )
                     }
                 }
