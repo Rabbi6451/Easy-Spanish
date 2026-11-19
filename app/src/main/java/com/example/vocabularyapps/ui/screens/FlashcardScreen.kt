@@ -65,14 +65,14 @@ fun FlashcardScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Top Day Streak Banner
+        // Top Day Streak Banner - Round Pill Shape
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(CircleShape)
                 .background(DuoOrange.copy(alpha = 0.12f))
                 .clickable { viewModel.selectTab(3) }
-                .padding(horizontal = 14.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -102,7 +102,7 @@ fun FlashcardScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Horizontal Category Chips
+        // Horizontal Category Chips - Round Pill Shapes
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = "Category:",
@@ -119,7 +119,7 @@ fun FlashcardScreen(
                     val isSelected = uiState.selectedCategory == category
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(20.dp))
+                            .clip(CircleShape)
                             .background(if (isSelected) DuoGreen else Color.LightGray.copy(alpha = 0.25f))
                             .clickable { viewModel.selectCategory(category) }
                             .padding(horizontal = 14.dp, vertical = 6.dp)
@@ -183,7 +183,7 @@ fun FlashcardScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(280.dp),
-                shape = RoundedCornerShape(20.dp)
+                shape = RoundedCornerShape(36.dp)
             ) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(

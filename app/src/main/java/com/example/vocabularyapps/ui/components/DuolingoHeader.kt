@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -59,13 +58,13 @@ fun DuolingoHeader(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Highlighted Prominent 🔥 Day Streak Counter Badge (Borderless)
+                // Fully Round Pill 🔥 Day Streak Counter Badge
                 Row(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(CircleShape)
                         .background(DuoOrange)
                         .clickable { onStreakClick() }
-                        .padding(horizontal = 12.dp, vertical = 7.dp),
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
@@ -83,12 +82,12 @@ fun DuolingoHeader(
                     )
                 }
 
-                // Daily Goal Badge (Borderless)
+                // Fully Round Pill Daily Goal Badge
                 Row(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(CircleShape)
                         .background(DuoBlue.copy(alpha = 0.15f))
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
@@ -106,12 +105,12 @@ fun DuolingoHeader(
                     )
                 }
 
-                // Mastered Counter Badge (Borderless)
+                // Fully Round Pill Mastered Counter Badge
                 Row(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(CircleShape)
                         .background(DuoGreen.copy(alpha = 0.15f))
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(

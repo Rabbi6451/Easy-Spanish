@@ -118,14 +118,14 @@ fun QuizScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(32.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(20.dp),
+                            .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
@@ -170,7 +170,7 @@ fun QuizScreen(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(CircleShape)
                                 .background(if (isSelected) DuoBlue else Color.LightGray.copy(alpha = 0.25f))
                                 .clickable { viewModel.startNewQuizSession(len) }
                                 .padding(vertical = 10.dp),
@@ -192,7 +192,7 @@ fun QuizScreen(
             Button(
                 onClick = { viewModel.startNewQuizSession(uiState.quizTargetCount) },
                 colors = ButtonDefaults.buttonColors(containerColor = DuoGreen),
-                shape = RoundedCornerShape(16.dp),
+                shape = CircleShape,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
@@ -236,9 +236,9 @@ fun QuizScreen(
 
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(CircleShape)
                             .background(DuoOrange.copy(alpha = 0.15f))
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = "Score: ${uiState.quizScore} / ${uiState.quizTargetCount}",
@@ -251,7 +251,7 @@ fun QuizScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Question Length Selector Chips
+                // Question Length Selector Chips (Round Pill Shapes)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -269,10 +269,10 @@ fun QuizScreen(
                             val isSelected = uiState.quizTargetCount == len
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(CircleShape)
                                     .background(if (isSelected) DuoBlue else Color.LightGray.copy(alpha = 0.25f))
                                     .clickable { viewModel.startNewQuizSession(len) }
-                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                                    .padding(horizontal = 12.dp, vertical = 5.dp)
                             ) {
                                 Text(
                                     text = "$len Qs",
@@ -311,19 +311,19 @@ fun QuizScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             if (question != null) {
-                // Target Word Prompt Card (Clean, rounded outer card without any inner square/rectangle container)
+                // Target Word Prompt Card (Extra Round "Gul Box" Shape)
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp),
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(36.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 20.dp, horizontal = 16.dp),
+                            .padding(vertical = 24.dp, horizontal = 20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
@@ -345,9 +345,9 @@ fun QuizScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(CircleShape)
                                 .background(DuoBlue.copy(alpha = 0.12f))
-                                .padding(horizontal = 12.dp, vertical = 4.dp)
+                                .padding(horizontal = 14.dp, vertical = 5.dp)
                         ) {
                             Text(
                                 text = question.item.category.uppercase(),
@@ -361,7 +361,7 @@ fun QuizScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Options List - Clean Borderless Rounded Cards
+                // Options List - Extra Round Pill Cards
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -390,14 +390,14 @@ fun QuizScreen(
                                 .clickable(enabled = !isSubmitted) {
                                     viewModel.selectQuizAnswer(index)
                                 },
-                            shape = RoundedCornerShape(18.dp),
+                            shape = RoundedCornerShape(28.dp),
                             colors = CardDefaults.cardColors(containerColor = containerColor),
                             elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                         ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                    .padding(horizontal = 20.dp, vertical = 14.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -428,7 +428,7 @@ fun QuizScreen(
                     }
                 }
 
-                // Action Button (Check Answer / Next Question) - Generous height 56.dp, padding, fully visible, centered text
+                // Action Button (Check Answer / Next Question) - Fully Round Pill Shape
                 Spacer(modifier = Modifier.height(16.dp))
                 if (!uiState.isAnswerSubmitted) {
                     Button(
@@ -438,7 +438,7 @@ fun QuizScreen(
                             containerColor = DuoGreen,
                             disabledContainerColor = DuoGreen.copy(alpha = 0.4f)
                         ),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = CircleShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp),
@@ -456,7 +456,7 @@ fun QuizScreen(
                     Button(
                         onClick = { viewModel.nextQuizQuestion() },
                         colors = ButtonDefaults.buttonColors(containerColor = DuoBlue),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = CircleShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp),
