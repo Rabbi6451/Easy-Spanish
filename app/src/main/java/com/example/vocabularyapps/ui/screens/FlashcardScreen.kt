@@ -22,7 +22,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.FlipCameraAndroid
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -65,43 +64,6 @@ fun FlashcardScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Top Day Streak Banner - Round Pill Shape
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(CircleShape)
-                .background(DuoOrange.copy(alpha = 0.12f))
-                .clickable { viewModel.selectTab(3) }
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.LocalFireDepartment,
-                    contentDescription = "Streak",
-                    tint = DuoOrange,
-                    modifier = Modifier.size(24.dp)
-                )
-                Spacer(modifier = Modifier.size(6.dp))
-                Text(
-                    text = "🔥 ${uiState.streakDays} Day Streak Active",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Black,
-                    color = DuoOrange
-                )
-            }
-
-            Text(
-                text = "Best: ${uiState.bestStreak}d ➔",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = DuoOrange.copy(alpha = 0.8f)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
         // Horizontal Category Chips - Round Pill Shapes
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
