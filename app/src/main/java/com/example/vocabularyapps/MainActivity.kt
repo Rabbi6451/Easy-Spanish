@@ -29,11 +29,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.vocabularyapps.ui.VocabularyViewModel
 import com.example.vocabularyapps.ui.components.CelebrationDialog
 import com.example.vocabularyapps.ui.components.DuolingoHeader
+import com.example.vocabularyapps.ui.screens.EssayScreen
 import com.example.vocabularyapps.ui.screens.FlashcardScreen
 import com.example.vocabularyapps.ui.screens.QuizScreen
 import com.example.vocabularyapps.ui.screens.StatsScreen
@@ -68,7 +70,8 @@ fun MainAppScreen(viewModel: VocabularyViewModel) {
         NavTabItem("Cards", Icons.Default.Style),
         NavTabItem("Quiz", Icons.Default.Quiz),
         NavTabItem("Dictionary", Icons.AutoMirrored.Filled.MenuBook),
-        NavTabItem("Streak", Icons.Default.BarChart)
+        NavTabItem("Streak", Icons.Default.BarChart),
+        NavTabItem("Essays", Icons.AutoMirrored.Filled.MenuBook)
     )
 
     if (uiState.showStreakCelebration) {
@@ -82,15 +85,17 @@ fun MainAppScreen(viewModel: VocabularyViewModel) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
-            Box(modifier = Modifier.statusBarsPadding()) {
-                DuolingoHeader(
-                    streakDays = uiState.streakDays,
-                    wordsStudiedToday = uiState.wordsStudiedToday,
-                    dailyGoal = uiState.dailyGoal,
-                    masteredCount = uiState.masteredIds.size,
-                    totalCount = 200,
-                    onStreakClick = { viewModel.selectTab(3) }
-                )
+            if (uiState.currentTab == 3) {
+                Box(modifier = Modifier.statusBarsPadding()) {
+                    DuolingoHeader(
+                        streakDays = uiState.streakDays,
+                        wordsStudiedToday = uiState.wordsStudiedToday,
+                        dailyGoal = uiState.dailyGoal,
+                        masteredCount = uiState.masteredIds.size,
+                        totalCount = 200,
+                        onStreakClick = { viewModel.selectTab(3) }
+                    )
+                }
             }
         },
         bottomBar = {
@@ -114,7 +119,10 @@ fun MainAppScreen(viewModel: VocabularyViewModel) {
                         label = {
                             Text(
                                 text = tab.title,
-                                fontSize = 12.sp,
+                                fontSize = 10.sp,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
                                 fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
                                 color = if (isSelected) DuoGreen else Color.Gray
                             )
@@ -137,6 +145,7 @@ fun MainAppScreen(viewModel: VocabularyViewModel) {
                 1 -> QuizScreen(viewModel = viewModel, uiState = uiState)
                 2 -> WordBankScreen(viewModel = viewModel, uiState = uiState)
                 3 -> StatsScreen(viewModel = viewModel, uiState = uiState)
+                4 -> EssayScreen(viewModel = viewModel, uiState = uiState)
             }
         }
     }

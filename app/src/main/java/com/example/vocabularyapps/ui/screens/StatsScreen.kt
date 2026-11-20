@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.vocabularyapps.data.VocabularyRepository
@@ -52,11 +53,31 @@ import com.example.vocabularyapps.ui.theme.DuoOrange
 import com.example.vocabularyapps.ui.theme.DuoPurple
 import com.example.vocabularyapps.ui.theme.DuoRed
 import com.example.vocabularyapps.ui.theme.DuoYellow
+import com.example.vocabularyapps.ui.theme.DuolingoVocabTheme
 
 @Composable
 fun StatsScreen(
     viewModel: VocabularyViewModel,
     uiState: UiState
+) {
+    StatsScreen(
+        streakDays = uiState.streakDays,
+        bestStreak = uiState.bestStreak,
+        wordsStudiedToday = uiState.wordsStudiedToday,
+        dailyGoal = uiState.dailyGoal,
+        masteredIds = uiState.masteredIds,
+        onResetProgress = { viewModel.resetProgressData() }
+    )
+}
+
+@Composable
+fun StatsScreen(
+    streakDays: Int,
+    bestStreak: Int,
+    wordsStudiedToday: Int,
+    dailyGoal: Int,
+    masteredIds: Set<Int>,
+    onResetProgress: () -> Unit
 ) {
     var showResetDialog by remember { mutableStateOf(false) }
 
@@ -68,7 +89,7 @@ fun StatsScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.resetProgressData()
+                        onResetProgress()
                         showResetDialog = false
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = DuoRed)
@@ -91,17 +112,17 @@ fun StatsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Hero Day Streak Main Card (Clean rounded container with zero inner rectangular boxes)
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = DuoOrange.copy(alpha = 0.12f)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        // Hero Day Streak Main Container
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(DuoOrange.copy(alpha = 0.12f))
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 22.dp, horizontal = 20.dp),
+                    .padding(20.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -114,14 +135,14 @@ fun StatsScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${uiState.streakDays} Days Strong!",
-                        fontSize = 26.sp,
+                        text = "$streakDays Days Strong!",
+                        fontSize = 24.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Best Streak Record: ${uiState.bestStreak} Days",
+                        text = "Best Streak Record: $bestStreak Days",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
@@ -149,12 +170,12 @@ fun StatsScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(18.dp)
+                    .padding(20.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -178,16 +199,16 @@ fun StatsScreen(
                     }
 
                     Text(
-                        text = "${uiState.wordsStudiedToday} / ${uiState.dailyGoal} Words",
+                        text = "$wordsStudiedToday / $dailyGoal Words",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = DuoBlue
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
-                val goalProgress = (uiState.wordsStudiedToday.toFloat() / uiState.dailyGoal.toFloat()).coerceIn(0f, 1f)
+                val goalProgress = (wordsStudiedToday.toFloat() / dailyGoal.toFloat()).coerceIn(0f, 1f)
                 LinearProgressIndicator(
                     progress = { goalProgress },
                     modifier = Modifier
@@ -195,7 +216,7 @@ fun StatsScreen(
                         .height(10.dp)
                         .clip(CircleShape),
                     color = DuoBlue,
-                    trackColor = DuoBlue.copy(alpha = 0.2f),
+                    trackColor = DuoBlue.copy(alpha = 0.15f),
                 )
             }
         }
@@ -205,12 +226,12 @@ fun StatsScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(18.dp)
+                    .padding(20.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -234,16 +255,16 @@ fun StatsScreen(
                     }
 
                     Text(
-                        text = "${uiState.masteredIds.size} / 200",
+                        text = "${masteredIds.size} / 200",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = DuoGreen
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
-                val masteryProgress = (uiState.masteredIds.size.toFloat() / 200f).coerceIn(0f, 1f)
+                val masteryProgress = (masteredIds.size.toFloat() / 200f).coerceIn(0f, 1f)
                 LinearProgressIndicator(
                     progress = { masteryProgress },
                     modifier = Modifier
@@ -251,7 +272,7 @@ fun StatsScreen(
                         .height(10.dp)
                         .clip(CircleShape),
                     color = DuoGreen,
-                    trackColor = DuoGreen.copy(alpha = 0.2f),
+                    trackColor = DuoGreen.copy(alpha = 0.15f),
                 )
             }
         }
@@ -261,12 +282,12 @@ fun StatsScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(18.dp)
+                    .padding(20.dp)
             ) {
                 Text(
                     text = "Category Progress",
@@ -275,41 +296,42 @@ fun StatsScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 val categories = VocabularyRepository.categories.filter { it != "All" }
                 categories.forEach { cat ->
                     val catItems = VocabularyRepository.vocabularyList.filter { it.category == cat }
-                    val masteredInCat = catItems.count { uiState.masteredIds.contains(it.id) }
+                    val masteredInCat = catItems.count { masteredIds.contains(it.id) }
                     val fraction = if (catItems.isNotEmpty()) masteredInCat.toFloat() / catItems.size.toFloat() else 0f
 
-                    Column(modifier = Modifier.padding(vertical = 4.dp)) {
+                    Column(modifier = Modifier.padding(vertical = 6.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = cat,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
                                 text = "$masteredInCat / ${catItems.size}",
-                                fontSize = 12.sp,
+                                fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = DuoPurple
                             )
                         }
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
                         LinearProgressIndicator(
                             progress = { fraction },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(6.dp)
+                                .height(8.dp)
                                 .clip(CircleShape),
                             color = DuoPurple,
-                            trackColor = DuoPurple.copy(alpha = 0.2f),
+                            trackColor = DuoPurple.copy(alpha = 0.15f),
                         )
                     }
                 }
@@ -329,5 +351,20 @@ fun StatsScreen(
             Spacer(modifier = Modifier.width(8.dp))
             Text(text = "Reset All Progress Data", fontWeight = FontWeight.Bold)
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun StatsScreenPreview() {
+    DuolingoVocabTheme {
+        StatsScreen(
+            streakDays = 5,
+            bestStreak = 12,
+            wordsStudiedToday = 15,
+            dailyGoal = 20,
+            masteredIds = setOf(1, 2, 3, 4, 5),
+            onResetProgress = {}
+        )
     }
 }

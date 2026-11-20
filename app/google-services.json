@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "584710130753",
+    "project_id": "easy-spanish-ae31f",
+    "storage_bucket": "easy-spanish-ae31f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:584710130753:android:dc46c9cd1b3883475c8ac0",
+        "android_client_info": {
+          "package_name": "com.example.vocabularyapps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1ZwMCgFEk0EOgvY6FVUBQaT_NWZVcW-0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

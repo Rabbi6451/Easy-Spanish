@@ -2,6 +2,7 @@ package com.example.vocabularyapps.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,10 +31,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -56,6 +62,8 @@ fun FlashcardScreen(
     val filteredList = viewModel.getFilteredVocabularyList()
     val totalInList = filteredList.size
     val currentIndex = if (totalInList > 0) (uiState.flashcardIndex.coerceIn(0, totalInList - 1)) + 1 else 0
+
+    var offsetX by remember { mutableStateOf(0f) }
 
     Column(
         modifier = Modifier
@@ -124,7 +132,7 @@ fun FlashcardScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Main Flip Card View
+        // Main Flip Card View with Horizontal Swipe Support
         if (currentItem != null) {
             val isMastered = uiState.masteredIds.contains(currentItem.id)
             val isBookmarked = uiState.bookmarkedIds.contains(currentItem.id)
@@ -138,7 +146,23 @@ fun FlashcardScreen(
                 onSpeakClick = { viewModel.speakCurrentSpanishWord(currentItem.spanish) },
                 onToggleMastered = { viewModel.toggleMasteredCurrentCard() },
                 onToggleBookmarked = { viewModel.toggleBookmarked(currentItem) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .pointerInput(currentItem.id) {
+                        detectHorizontalDragGestures(
+                            onDragEnd = {
+                                if (offsetX > 40f) {
+                                    viewModel.previousFlashcard()
+                                } else if (offsetX < -40f) {
+                                    viewModel.nextFlashcard()
+                                }
+                                offsetX = 0f
+                            },
+                            onHorizontalDrag = { _, dragAmount ->
+                                offsetX += dragAmount
+                            }
+                        )
+                    }
             )
         } else {
             Card(

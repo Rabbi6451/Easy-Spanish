@@ -2,13 +2,18 @@ package com.example.vocabularyapps.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.vocabularyapps.data.EssayItem
+import com.example.vocabularyapps.data.EssayRepository
 import com.example.vocabularyapps.data.UserPreferences
+import com.example.vocabularyapps.data.VocabularyFirestoreService
 import com.example.vocabularyapps.data.VocabularyItem
 import com.example.vocabularyapps.data.VocabularyRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 data class QuizQuestion(
     val item: VocabularyItem,
@@ -17,11 +22,15 @@ data class QuizQuestion(
 )
 
 data class UiState(
-    val currentTab: Int = 0, // 0: Flashcards, 1: Quiz, 2: Word Bank, 3: Stats
+    val currentTab: Int = 0, // 0: Flashcards, 1: Quiz, 2: Word Bank, 3: Stats, 4: Essays
     val selectedCategory: String = "All",
     val searchQuery: String = "",
     val filterMasteredOnly: Boolean = false,
     val filterBookmarkedOnly: Boolean = false,
+
+    // Vocabulary & Essays List (Firestore / Local)
+    val vocabularyList: List<VocabularyItem> = VocabularyRepository.vocabularyList,
+    val essayList: List<EssayItem> = EssayRepository.essayList,
 
     // Flashcard State
     val flashcardIndex: Int = 0,
@@ -50,6 +59,7 @@ data class UiState(
 class VocabularyViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = UserPreferences(application)
     private val ttsHelper = TtsHelper(application)
+    private val firestoreService = VocabularyFirestoreService()
 
     private val _uiState = MutableStateFlow(UiState())
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
@@ -70,6 +80,18 @@ class VocabularyViewModel(application: Application) : AndroidViewModel(applicati
                 masteredIds = prefs.getMasteredIds(),
                 bookmarkedIds = prefs.getBookmarkedIds()
             )
+        }
+
+        viewModelScope.launch {
+            val fetchedWords = firestoreService.fetchVocabulary()
+            val fetchedEssays = firestoreService.fetchEssays()
+            _uiState.update {
+                it.copy(
+                    vocabularyList = if (fetchedWords.isNotEmpty()) fetchedWords else it.vocabularyList,
+                    essayList = if (fetchedEssays.isNotEmpty()) fetchedEssays else it.essayList
+                )
+            }
+            generateNewQuizQuestion()
         }
     }
 
@@ -101,7 +123,7 @@ class VocabularyViewModel(application: Application) : AndroidViewModel(applicati
 
     fun getFilteredVocabularyList(): List<VocabularyItem> {
         val state = _uiState.value
-        return VocabularyRepository.vocabularyList.filter { item ->
+        return state.vocabularyList.filter { item ->
             val matchesCategory = (state.selectedCategory == "All" || item.category == state.selectedCategory)
             val matchesSearch = state.searchQuery.isBlank() ||
                     item.english.contains(state.searchQuery, ignoreCase = true) ||
@@ -213,7 +235,7 @@ class VocabularyViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun generateNewQuizQuestion() {
-        val allItems = VocabularyRepository.vocabularyList
+        val allItems = _uiState.value.vocabularyList
         if (allItems.size < 4) return
 
         val currentTarget = allItems.random()
