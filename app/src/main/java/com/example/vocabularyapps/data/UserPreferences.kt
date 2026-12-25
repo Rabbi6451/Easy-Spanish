@@ -3,6 +3,7 @@ package com.example.vocabularyapps.data
 import android.content.Context
 import android.content.SharedPreferences
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -11,7 +12,8 @@ class UserPreferences(context: Context) {
         context.getSharedPreferences("duo_vocab_prefs", Context.MODE_PRIVATE)
 
     companion object {
-        private const val KEY_LAST_ACTIVE_DATE = "last_active_date"
+        private const val KEY_LAST_STUDIED_DATE = "last_studied_date"
+        private const val KEY_LAST_CHECKED_DATE = "last_checked_date"
         private const val KEY_STREAK_DAYS = "streak_days"
         private const val KEY_BEST_STREAK = "best_streak"
         private const val KEY_STUDIED_TODAY = "studied_today"
@@ -31,39 +33,31 @@ class UserPreferences(context: Context) {
 
     private fun getYesterdayDateString(): String {
         val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-        val yesterday = Date(System.currentTimeMillis() - 24 * 60 * 60 * 1000)
-        return sdf.format(yesterday)
+        val cal = Calendar.getInstance()
+        cal.add(Calendar.DAY_OF_YEAR, -1)
+        return sdf.format(cal.time)
     }
 
     fun checkAndUpdateStreak() {
         val today = getTodayDateString()
         val yesterday = getYesterdayDateString()
-        val lastActive = prefs.getString(KEY_LAST_ACTIVE_DATE, "") ?: ""
+        val lastChecked = prefs.getString(KEY_LAST_CHECKED_DATE, "") ?: ""
+        val lastStudied = prefs.getString(KEY_LAST_STUDIED_DATE, "") ?: ""
         var currentStreak = prefs.getInt(KEY_STREAK_DAYS, 0)
 
-        if (lastActive != today) {
-            if (lastActive == yesterday) {
-                // Continued streak from yesterday, will increment when they study first card today
-            } else if (lastActive.isEmpty()) {
-                // First time launching app
-                currentStreak = 1
-                prefs.edit().putInt(KEY_STREAK_DAYS, 1).apply()
-            } else {
-                // Missed one or more days -> reset streak
-                currentStreak = 1
-                prefs.edit().putInt(KEY_STREAK_DAYS, 1).apply()
-            }
-
-            // Reset today's count
+        // Reset today's studied count if calendar day has changed
+        if (lastChecked != today) {
             prefs.edit()
-                .putString(KEY_LAST_ACTIVE_DATE, today)
+                .putString(KEY_LAST_CHECKED_DATE, today)
                 .putInt(KEY_STUDIED_TODAY, 0)
                 .apply()
-        } else {
-            if (currentStreak == 0) {
-                currentStreak = 1
-                prefs.edit().putInt(KEY_STREAK_DAYS, 1).apply()
-            }
+        }
+
+        // Check if user missed a day
+        if (lastStudied.isNotEmpty() && lastStudied != today && lastStudied != yesterday) {
+            // User missed yesterday -> reset streak to 0
+            currentStreak = 0
+            prefs.edit().putInt(KEY_STREAK_DAYS, 0).apply()
         }
 
         updateBestStreak(currentStreak)
@@ -71,13 +65,29 @@ class UserPreferences(context: Context) {
 
     fun recordCardStudied() {
         val today = getTodayDateString()
-        val lastActive = prefs.getString(KEY_LAST_ACTIVE_DATE, "") ?: ""
-        if (lastActive != today) {
-            checkAndUpdateStreak()
-        }
+        val yesterday = getYesterdayDateString()
+        val lastStudied = prefs.getString(KEY_LAST_STUDIED_DATE, "") ?: ""
+        var currentStreak = prefs.getInt(KEY_STREAK_DAYS, 0)
 
         val studiedToday = getWordsStudiedToday() + 1
-        val currentStreak = getStreakDays()
+
+        // If studying for the first time today
+        if (lastStudied != today) {
+            if (lastStudied == yesterday) {
+                // Studied yesterday -> streak continues (+1)
+                currentStreak += 1
+            } else {
+                // First study ever or missed days -> start new 1-day streak
+                currentStreak = 1
+            }
+
+            val bestStreak = maxOf(currentStreak, getBestStreak())
+            prefs.edit()
+                .putString(KEY_LAST_STUDIED_DATE, today)
+                .putInt(KEY_STREAK_DAYS, currentStreak)
+                .putInt(KEY_BEST_STREAK, bestStreak)
+                .apply()
+        }
 
         var bestStreak = getBestStreak()
         if (currentStreak > bestStreak) {
@@ -90,18 +100,9 @@ class UserPreferences(context: Context) {
             .apply()
     }
 
-    fun incrementStreakIfNewDay() {
-        val currentStreak = getStreakDays() + 1
-        val bestStreak = maxOf(currentStreak, getBestStreak())
-        prefs.edit()
-            .putInt(KEY_STREAK_DAYS, currentStreak)
-            .putInt(KEY_BEST_STREAK, bestStreak)
-            .apply()
-    }
+    fun getStreakDays(): Int = prefs.getInt(KEY_STREAK_DAYS, 0)
 
-    fun getStreakDays(): Int = prefs.getInt(KEY_STREAK_DAYS, 1)
-
-    fun getBestStreak(): Int = prefs.getInt(KEY_BEST_STREAK, 1)
+    fun getBestStreak(): Int = prefs.getInt(KEY_BEST_STREAK, 0)
 
     private fun updateBestStreak(streak: Int) {
         val best = getBestStreak()

@@ -214,7 +214,7 @@ fun EssayScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Reading & Essays (A1 - C2)",
+                    text = "Reading & Essays (A2 - B1)",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurface
